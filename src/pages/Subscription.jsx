@@ -1,15 +1,10 @@
-
 import './style.css';
 
-const Subscription = () => {
-  const themeStyle = {
-    '--accent': '#a78bfa',
-    '--accent-dim': 'rgba(167,139,250,0.10)',
-    '--glow': 'rgba(167,139,250,0.07)'
-  };
-
+export default function Subscription() {
   return (
-    <div className="doc-page" style={{ ...themeStyle, border: 'none'}}>
+    <div className="page-root subscription">
+      <div className="ambient-glow" />
+
       <header>
         <div className="header-inner">
           <a className="logo" href="https://sifatul.com/unbroken/subscription">Unbroken</a>
@@ -22,14 +17,15 @@ const Subscription = () => {
           <h1>Subscription <span>Information</span></h1>
           <div className="meta">
             <span><strong>Effective Date:</strong> June 5, 2026</span>
-            <span><strong>App:</strong> Unbroken — Habit & Streak Tracker</span>
+            <span><strong>App:</strong> Unbroken — Habit &amp; Streak Tracker</span>
           </div>
         </div>
 
-        <div className="intro-box" style={{ color: '#ddd6fe' }}>
+        <div className="intro-box">
           Unbroken is free to download with generous built-in limits. Premium unlocks the full experience — unlimited habits, AI coaching, reports, themes, and more. All payments are handled securely through Apple. No ads, ever.
         </div>
 
+        {/* Plans */}
         <div className="plans-grid">
           <div className="plan-card">
             <span className="plan-badge">Free Forever</span>
@@ -61,6 +57,7 @@ const Subscription = () => {
           </div>
         </div>
 
+        {/* Feature comparison */}
         <section>
           <h2><span className="num">→</span> Free vs Premium — What's Included</h2>
           <table className="compare-table">
@@ -74,19 +71,19 @@ const Subscription = () => {
             <tbody>
               <tr><td>Habit tracking</td><td><span className="limited">Up to 2</span></td><td><span className="yes">✓</span> Unlimited</td></tr>
               <tr><td>Live streak timer</td><td><span className="yes">✓</span></td><td><span className="yes">✓</span></td></tr>
-              <tr><td>Milestones & trophies (21 milestones, 7 trophies)</td><td><span className="yes">✓</span></td><td><span className="yes">✓</span></td></tr>
-              <tr><td>At a Glance — side-by-side streak view</td><td><span className="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+              <tr><td>Milestones &amp; trophies (21 milestones, 7 trophies)</td><td><span className="yes">✓</span></td><td><span className="yes">✓</span></td></tr>
+              <tr><td>At a Glance — side-by-side streak view</td><td><span className="yes">✓</span></td><td><span className="yes">✓</span></td></tr>
               <tr><td>Money savings tracker</td><td><span className="limited">Limited</span></td><td><span className="yes">✓</span> Full access</td></tr>
-              <tr><td>Insights & analytics (charts, stats)</td><td><span className="limited">Limited</span></td><td><span className="yes">✓</span> Full access</td></tr>
+              <tr><td>Insights &amp; analytics (charts, stats)</td><td><span className="limited">Limited</span></td><td><span className="yes">✓</span> Full access</td></tr>
               <tr><td>AI habit coaching prompts</td><td><span className="limited">10 uses</span></td><td><span className="yes">✓</span> Unlimited</td></tr>
               <tr><td>Calendar view (full year)</td><td><span className="yes">✓</span></td><td><span className="yes">✓</span></td></tr>
               <tr><td>Calendar export (PNG / PDF)</td><td><span className="no">✗</span></td><td><span className="yes">✓</span> Unlimited</td></tr>
               <tr><td>PDF behavioral reports</td><td><span className="limited">3 reports</span></td><td><span className="yes">✓</span> Unlimited</td></tr>
               <tr><td>Share streak cards</td><td><span className="yes">✓</span></td><td><span className="yes">✓</span></td></tr>
               <tr><td>Color themes (16 total)</td><td><span className="limited">3 themes</span></td><td><span className="yes">✓</span> All 16</td></tr>
-              <tr><td>Light & dark mode</td><td><span className="yes">✓</span></td><td><span className="yes">✓</span></td></tr>
+              <tr><td>Light &amp; dark mode</td><td><span className="yes">✓</span></td><td><span className="yes">✓</span></td></tr>
               <tr><td>Multi-language support</td><td><span className="yes">✓</span></td><td><span className="yes">✓</span></td></tr>
-              <tr><td>iCloud sync & 100% private</td><td><span className="yes">✓</span></td><td><span className="yes">✓</span></td></tr>
+              <tr><td>iCloud sync &amp; 100% private</td><td><span className="yes">✓</span></td><td><span className="yes">✓</span></td></tr>
               <tr><td>Ads</td><td><span className="yes">✓</span> Never</td><td><span className="yes">✓</span> Never</td></tr>
               <tr><td>Free trial available</td><td>—</td><td><span className="yes">✓</span> Yes (Monthly/Yearly)</td></tr>
             </tbody>
@@ -105,7 +102,7 @@ const Subscription = () => {
         </section>
 
         <section>
-          <h2><span className="num">02</span> Billing & Auto-Renewal</h2>
+          <h2><span className="num">02</span> Billing &amp; Auto-Renewal</h2>
           <p>All Premium recurring subscriptions (Monthly and Annual) auto-renew seamlessly at the conclusion of your system term window unless cancelled 24 hours prior to expiration.</p>
           <ul>
             <li>Payment is authorized directly via your local Apple ID account configuration.</li>
@@ -114,7 +111,7 @@ const Subscription = () => {
           </ul>
           <div className="apple-note">
             <span className="icon">🍎</span>
-            <span>Apple handles all payment processing. We never see, store, or have access to your payment details. All billing is governed by your Apple ID and <a href="https://www.apple.com/legal/internet-services/itunes/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>Apple's Terms of Service</a>.</span>
+            <span>Apple handles all payment processing. We never see, store, or have access to your payment details. All billing is governed by your Apple ID and <a href="https://www.apple.com/legal/internet-services/itunes/" target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>Apple's Terms of Service</a>.</span>
           </div>
         </section>
 
@@ -131,7 +128,7 @@ const Subscription = () => {
 
         <section>
           <h2><span className="num">04</span> Refunds</h2>
-          <p>All monetization frameworks fall under Apple App Store jurisdiction. <strong>We do not process refunds directly.</strong> To request a standard financial claim, manage your receipt options directly via <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>.</p>
+          <p>All monetization frameworks fall under Apple App Store jurisdiction. <strong>We do not process refunds directly.</strong> To request a standard financial claim, manage your receipt options directly via <a href="https://reportaproblem.apple.com" target="_blank" rel="noreferrer">reportaproblem.apple.com</a>.</p>
         </section>
 
         <section>
@@ -144,7 +141,7 @@ const Subscription = () => {
         </section>
 
         <section>
-          <h2><span className="num">06</span> Contact & Support</h2>
+          <h2><span className="num">06</span> Contact &amp; Support</h2>
           <p>For account support, configuration questions, or assistance with premium assets, please contact us directly:</p>
           <div className="highlight-box">
             <strong>Unbroken App Support</strong><br />
@@ -157,13 +154,11 @@ const Subscription = () => {
       <footer>
         <p>© 2026 Unbroken. All rights reserved.</p>
         <p style={{ marginTop: '8px' }}>
-          <a href="https://sifatul.com/unbroken/privacy">Privacy Policy</a>{" · "}
-          <a href="https://sifatul.com/unbroken/terms">Terms of Use</a>{" · "}
+          <a href="https://sifatul.com/unbroken/privacy">Privacy Policy</a> &nbsp;·&nbsp;
+          <a href="https://sifatul.com/unbroken/terms">Terms of Use</a> &nbsp;·&nbsp;
           <a href="https://sifatul.com/unbroken/subscription">Subscription Info</a>
         </p>
       </footer>
     </div>
   );
-};
-
-export default Subscription;
+}

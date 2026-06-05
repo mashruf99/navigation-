@@ -1,15 +1,10 @@
-
 import './style.css';
 
-const Terms = () => {
-  const themeStyle = {
-    '--accent': '#60a5fa',
-    '--accent-dim': 'rgba(96,165,250,0.10)',
-    '--glow': 'rgba(96,165,250,0.06)'
-  };
-
+export default function Terms() {
   return (
-    <div className="doc-page" style={themeStyle}>
+    <div className="page-root terms">
+      <div className="ambient-glow" />
+
       <header>
         <div className="header-inner">
           <a className="logo" href="https://sifatul.com/unbroken/terms">Unbroken</a>
@@ -23,11 +18,11 @@ const Terms = () => {
           <div className="meta">
             <span><strong>Effective Date:</strong> June 5, 2026</span>
             <span><strong>Last Updated:</strong> June 5, 2026</span>
-            <span><strong>App:</strong> Unbroken — Habit & Streak Tracker</span>
+            <span><strong>App:</strong> Unbroken — Habit &amp; Streak Tracker</span>
           </div>
         </div>
 
-        <div className="intro-box" style={{ color: '#bfdbfe' }}>
+        <div className="intro-box">
           Please read these Terms of Use carefully before downloading or using Unbroken. By accessing or using this application, you agree to be bound by these terms. If you do not agree, please do not use the app.
         </div>
 
@@ -57,7 +52,7 @@ const Terms = () => {
         </section>
 
         <section>
-          <h2><span className="num">04</span> Important Health & Medical Disclaimer</h2>
+          <h2><span className="num">04</span> Important Health &amp; Medical Disclaimer</h2>
           <div className="warning-box">
             ⚠️ Unbroken is a personal tracking and motivational tool. It is <strong>not a medical device, clinical treatment, or licensed therapeutic service</strong> of any kind.
           </div>
@@ -74,7 +69,7 @@ const Terms = () => {
         </section>
 
         <section>
-          <h2><span className="num">06</span> In-App Purchases & Subscriptions</h2>
+          <h2><span className="num">06</span> In-App Purchases &amp; Subscriptions</h2>
           <p>Unbroken offers premium transactional packages processed securely via StoreKit and the Apple App Store environment. Available service tiers consist of:</p>
           <ul>
             <li><strong>Premium Monthly:</strong> Billed at $3.99/month, matching a 3-day free evaluation window.</li>
@@ -86,7 +81,7 @@ const Terms = () => {
         </section>
 
         <section>
-          <h2><span className="num">07</span> Disclaimer of Warranties & Liabilities</h2>
+          <h2><span className="num">07</span> Disclaimer of Warranties &amp; Liabilities</h2>
           <p>The application assets run purely on an "as is" layout standard without programmatic coverage guarantees. We hold no liability over performance drop conditions or tracking errors caused by downstream system components.</p>
         </section>
 
@@ -104,13 +99,11 @@ const Terms = () => {
       <footer>
         <p>© 2026 Unbroken. All rights reserved.</p>
         <p style={{ marginTop: '8px' }}>
-          <a href="https://sifatul.com/unbroken/privacy">Privacy Policy</a>{" · "}
-          <a href="https://sifatul.com/unbroken/terms">Terms of Use</a>{" · "}
+          <a href="https://sifatul.com/unbroken/privacy">Privacy Policy</a> &nbsp;·&nbsp;
+          <a href="https://sifatul.com/unbroken/terms">Terms of Use</a> &nbsp;·&nbsp;
           <a href="https://sifatul.com/unbroken/subscription">Subscription Info</a>
         </p>
       </footer>
     </div>
   );
-};
-
-export default Terms;
+}

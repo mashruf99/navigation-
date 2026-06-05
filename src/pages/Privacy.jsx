@@ -1,15 +1,9 @@
-
 import './style.css';
-
-const Privacy = () => {
-  const themeStyle = {
-    '--accent': '#4ade80',
-    '--accent-dim': 'rgba(74,222,128,0.12)',
-    '--glow': 'rgba(74,222,128,0.07)'
-  };
-
+export default function Privacy() {
   return (
-    <div className="doc-page" style={{ ...themeStyle, border: 'none'}}>
+    <div className="page-root privacy">
+      <div className="ambient-glow" />
+
       <header>
         <div className="header-inner">
           <a className="logo" href="https://sifatul.com/unbroken/privacy">Unbroken</a>
@@ -23,11 +17,11 @@ const Privacy = () => {
           <div className="meta">
             <span><strong>Effective Date:</strong> June 5, 2026</span>
             <span><strong>Last Updated:</strong> June 5, 2026</span>
-            <span><strong>App:</strong> Unbroken — Habit & Streak Tracker</span>
+            <span><strong>App:</strong> Unbroken — Habit &amp; Streak Tracker</span>
           </div>
         </div>
 
-        <div className="intro-box" style={{ color: '#b8f5d0' }}>
+        <div className="intro-box">
           Your privacy is foundational to Unbroken. This app was built on a simple principle: your personal journey belongs to you alone. We have no accounts, no servers holding your data, and no interest in your habits beyond helping you break them.
         </div>
 
@@ -52,17 +46,17 @@ const Privacy = () => {
         </section>
 
         <section>
-          <h2><span className="num">04</span> In-App Purchases & Subscriptions</h2>
+          <h2><span className="num">04</span> In-App Purchases &amp; Subscriptions</h2>
           <p>All premium purchase lifecycles ($3.99 Monthly, $24.99 Yearly, and $44.99 Lifetime packages) execute under Apple App Store receipt routing. We never access, capture, or manage your personal financial indices or credit card metrics.</p>
         </section>
 
         <section>
-          <h2><span className="num">05</span> Analytics & Advertising</h2>
+          <h2><span className="num">05</span> Analytics &amp; Advertising</h2>
           <p><strong>We do not run third-party tracker files, user analytics packages, or marketing ad engines inside the application.</strong> Your habit milestones and logging metrics remain completely secure and non-monetized.</p>
         </section>
 
         <section>
-          <h2><span className="num">06</span> Contact & Privacy Queries</h2>
+          <h2><span className="num">06</span> Contact &amp; Privacy Queries</h2>
           <p>If you have questions about how on-device user data configurations operate, drop us a line directly:</p>
           <div className="highlight-box">
             <strong>Unbroken App Support</strong><br />
@@ -75,13 +69,11 @@ const Privacy = () => {
       <footer>
         <p>© 2026 Unbroken. All rights reserved.</p>
         <p style={{ marginTop: '8px' }}>
-          <a href="https://sifatul.com/unbroken/privacy">Privacy Policy</a>{" · "}
-          <a href="https://sifatul.com/unbroken/terms">Terms of Use</a>{" · "}
+          <a href="https://sifatul.com/unbroken/privacy">Privacy Policy</a> &nbsp;·&nbsp;
+          <a href="https://sifatul.com/unbroken/terms">Terms of Use</a> &nbsp;·&nbsp;
           <a href="https://sifatul.com/unbroken/subscription">Subscription Info</a>
         </p>
       </footer>
     </div>
   );
-};
-
-export default Privacy;
+}
