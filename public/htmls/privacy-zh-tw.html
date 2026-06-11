@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>隱私政策 — Unbroken</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f12; --surface: #13161b; --border: #1e2229;
+    --accent: #4ade80; --accent-dim: rgba(74,222,128,0.12);
+    --text: #e8eaf0; --muted: #7a8394;
+    --heading-font: 'Noto Sans TC', 'Playfair Display', serif;
+    --body-font: 'Noto Sans TC', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--body-font); font-size: 16px; line-height: 1.85; min-height: 100vh; }
+  body::before { content: ''; position: fixed; top: -200px; left: 50%; transform: translateX(-50%); width: 700px; height: 500px; background: radial-gradient(ellipse, rgba(74,222,128,0.07) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+
+  header { position: sticky; top: 0; background: rgba(13,15,18,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); z-index: 100; padding: 0 2rem; }
+  .header-inner { max-width: 780px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; color: var(--accent); text-decoration: none; letter-spacing: 0.02em; }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .doc-label { font-size: 0.75rem; font-weight: 500; color: var(--muted); background: var(--accent-dim); border: 1px solid rgba(74,222,128,0.2); padding: 4px 12px; border-radius: 100px; }
+
+  .lang-switcher { position: relative; }
+  .lang-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text); font-family: var(--body-font); font-size: 0.78rem; font-weight: 500; padding: 5px 12px; border-radius: 100px; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap; transition: background 0.2s; }
+  .lang-btn:hover { background: rgba(255,255,255,0.09); }
+  .lang-menu { display: none; position: absolute; top: calc(100% + 8px); right: 0; background: #1a1d24; border: 1px solid var(--border); border-radius: 12px; padding: 6px; min-width: 175px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); z-index: 200; flex-direction: column; gap: 2px; }
+  .lang-menu.open { display: flex; }
+  .lang-menu a { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; color: var(--text); font-size: 0.84rem; text-decoration: none; transition: background 0.15s; }
+  .lang-menu a:hover { background: rgba(255,255,255,0.07); text-decoration: none; }
+  .lang-menu a.active { color: var(--accent); font-weight: 500; }
+
+  main { max-width: 780px; margin: 0 auto; padding: 64px 2rem 96px; position: relative; z-index: 1; }
+  .hero { margin-bottom: 56px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+  .hero h1 { font-family: var(--heading-font); font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 16px; }
+  .hero h1 span { color: var(--accent); }
+  .meta { display: flex; gap: 24px; flex-wrap: wrap; font-size: 0.83rem; color: var(--muted); font-weight: 300; }
+  .meta strong { color: var(--text); font-weight: 500; }
+  .intro-box { background: var(--accent-dim); border: 1px solid rgba(74,222,128,0.25); border-radius: 12px; padding: 20px 24px; margin-bottom: 48px; font-size: 0.95rem; color: #b8f5d0; line-height: 1.85; }
+
+  section { margin-bottom: 44px; }
+  h2 { font-family: var(--heading-font); font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+  h2 .num { font-size: 0.72rem; font-weight: 500; color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(74,222,128,0.2); padding: 2px 8px; border-radius: 6px; flex-shrink: 0; }
+  p { color: #bcc5d4; margin-bottom: 14px; font-weight: 300; }
+  p:last-child { margin-bottom: 0; }
+  ul { list-style: none; padding: 0; margin: 10px 0 14px; }
+  ul li { color: #bcc5d4; font-weight: 300; padding: 6px 0 6px 22px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  ul li:last-child { border-bottom: none; }
+  ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.85rem; }
+  strong { color: var(--text); font-weight: 500; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .highlight-box { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px 20px; margin: 16px 0; font-size: 0.9rem; color: #bcc5d4; }
+  footer { border-top: 1px solid var(--border); padding: 32px 2rem; text-align: center; color: var(--muted); font-size: 0.8rem; position: relative; z-index: 1; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="https://sifatul.com/unbroken/privacy">Unbroken</a>
+    <div class="header-right">
+      <span class="doc-label">隱私政策</span>
+      <div class="lang-switcher">
+        <button class="lang-btn" onclick="toggleLang(event)">🌐 繁體中文 ▾</button>
+        <div class="lang-menu" id="langMenu">
+          <a href="privacy-en.html">🇺🇸 English</a>
+          <a href="privacy-bn.html">🇧🇩 বাংলা</a>
+          <a href="privacy-ar.html">🇸🇦 العربية</a>
+          <a href="privacy-zh-tw.html" class="active">🇹🇼 繁體中文</a>
+          <a href="privacy-zh-cn.html">🇨🇳 简体中文</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>隱私<span>政策</span></h1>
+    <div class="meta">
+      <span><strong>生效日期：</strong>2026年6月5日</span>
+      <span><strong>最後更新：</strong>2026年6月5日</span>
+      <span><strong>應用程式：</strong>Unbroken — 習慣與連勝追蹤器</span>
+    </div>
+  </div>
+
+  <div class="intro-box">
+    您的隱私是 Unbroken 的基礎。本應用程式基於一個簡單的原則構建：您的個人旅程只屬於您自己。我們沒有帳戶、沒有儲存您資料的伺服器，除了幫助您戒除習慣之外，我們對您的習慣沒有任何興趣。
+  </div>
+
+  <section>
+    <h2><span class="num">01</span> 我們收集的資訊</h2>
+    <p>Unbroken 設計為完全在您的設備上運行。<strong>我們不會在我們的伺服器上收集、傳輸或儲存任何個人資訊。</strong></p>
+    <p>您輸入的所有資料——包括習慣名稱、連勝開始日期、復發記錄、筆記和設定——均使用 Apple 的設備端儲存技術獨家儲存在您的設備上，如果您啟用 iCloud，則透過您的個人 iCloud 帳戶私密同步。</p>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span> iCloud 同步</h2>
+    <p>如果您在設備上啟用了 iCloud，Unbroken 使用 Apple 的 CloudKit 框架在您自己的 Apple ID 下安全地跨您的個人 Apple 設備同步您的資料。</p>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span> AI 習慣輔導</h2>
+    <p>Unbroken 包含 AI 輔導功能。當您使用此功能時，一個包含相關情境（習慣設定、連勝）的匿名文字包會被發送至我們的 AI 模型進行處理。</p>
+    <ul>
+      <li>不包含任何個人識別資訊（如姓名、電子郵件或註冊資料）。</li>
+      <li>產生回應後，不會在伺服器基礎架構上保留任何資料。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span> 應用程式內購買與訂閱</h2>
+    <p>所有 Premium 購買（$3.99 月訂閱、$24.99 年訂閱和 $44.99 終身方案）均透過 Apple App Store 處理。我們從不存取、擷取或管理您的付款資訊或信用卡詳細資訊。</p>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span> 分析與廣告</h2>
+    <p><strong>我們在應用程式中不使用任何第三方追蹤器、分析套件或廣告引擎。</strong>您的習慣里程碑和記錄完全保持私密，絕不進行商業變現。</p>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span> 聯絡與隱私查詢</h2>
+    <p>如果您對資料處理方式有任何疑問，請聯絡我們：</p>
+    <div class="highlight-box">
+      <strong>Unbroken 應用程式支援</strong><br>
+      電子郵件：<a href="mailto:sifat.streaky@gmail.com">sifat.streaky@gmail.com</a><br>
+      我們在 2–3 個工作天內解決所有隱私相關回饋。
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Unbroken. 版權所有。</p>
+  <p style="margin-top:8px;">
+    <a href="privacy-zh-tw.html">隱私政策</a> &nbsp;·&nbsp;
+    <a href="terms-zh-tw.html">使用條款</a> &nbsp;·&nbsp;
+    <a href="subscription-zh-tw.html">訂閱資訊</a>
+  </p>
+</footer>
+
+<script>
+function toggleLang(e) {
+  e.stopPropagation();
+  document.getElementById('langMenu').classList.toggle('open');
+}
+document.addEventListener('click', function() {
+  document.getElementById('langMenu').classList.remove('open');
+});
+</script>
+</body>
+</html>

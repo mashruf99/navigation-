@@ -1,8 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import Terms from "../pages/Terms";
-import Privacy from "../pages/Privacy";
-import Subscription from "../pages/Subscription";
-
+import DocumentPage from "../pages/DocumentPage";
 
 const AppRoutes = () => {
   return (
@@ -10,28 +7,33 @@ const AppRoutes = () => {
       {/* Base URL redirect */}
       <Route
         path="/"
-        element={<Navigate to="/unbroken/privacy" replace />}
+        element={<Navigate to="/unbroken/privacy/en" replace />}
       />
 
+      {/* Language-based routes for all pages */}
+      <Route
+        path="/unbroken/:page/:lang"
+        element={<DocumentPage />}
+      />
+
+      {/* Legacy routes - redirect to English versions */}
       <Route
         path="/unbroken/privacy"
-        element={<Privacy/>}
+        element={<Navigate to="/unbroken/privacy/en" replace />}
       />
-
       <Route
         path="/unbroken/terms"
-        element= {<Terms/>}
+        element={<Navigate to="/unbroken/terms/en" replace />}
       />
-
       <Route
         path="/unbroken/subscription"
-        element= {<Subscription/>}
+        element={<Navigate to="/unbroken/subscription/en" replace />}
       />
 
       {/* Unknown routes */}
       <Route
         path="*"
-        element={<Navigate to="/unbroken/privacy" />}
+        element={<Navigate to="/unbroken/privacy/en" />}
       />
     </Routes>
   );

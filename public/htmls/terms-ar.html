@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شروط الاستخدام — Unbroken</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f12;
+    --surface: #13161b;
+    --border: #1e2229;
+    --accent: #60a5fa;
+    --accent-dim: rgba(96,165,250,0.10);
+    --text: #e8eaf0;
+    --muted: #7a8394;
+    --heading-font: 'Cairo', sans-serif;
+    --body-font: 'Cairo', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body-font);
+    font-size: 16px;
+    line-height: 1.9;
+    min-height: 100vh;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 500px;
+    background: radial-gradient(ellipse, rgba(96,165,250,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  header {
+    position: sticky; top: 0;
+    background: rgba(13,15,18,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 2rem;
+  }
+  .header-inner {
+    max-width: 780px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .doc-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--accent-dim);
+    border: 1px solid rgba(96,165,250,0.2);
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  .lang-switcher { position: relative; }
+  .lang-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--body-font);
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 100px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .lang-btn:hover { background: rgba(255,255,255,0.09); }
+  .lang-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    background: #1a1d24;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 6px;
+    min-width: 175px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    z-index: 200;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .lang-menu.open { display: flex; }
+  .lang-menu a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 0.84rem;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .lang-menu a:hover { background: rgba(255,255,255,0.07); text-decoration: none; }
+  .lang-menu a.active { color: var(--accent); font-weight: 600; }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 64px 2rem 96px;
+    position: relative; z-index: 1;
+  }
+
+  .hero {
+    margin-bottom: 56px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .meta {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .meta strong { color: var(--text); font-weight: 600; }
+
+  .intro-box {
+    background: var(--accent-dim);
+    border: 1px solid rgba(96,165,250,0.2);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 48px;
+    font-size: 0.97rem;
+    color: #bfdbfe;
+    line-height: 1.9;
+  }
+
+  section { margin-bottom: 44px; }
+  h2 {
+    font-family: var(--heading-font);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2 .num {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid rgba(96,165,250,0.2);
+    padding: 2px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  p { color: #bcc5d4; margin-bottom: 14px; font-weight: 300; }
+  p:last-child { margin-bottom: 0; }
+  ul { list-style: none; padding: 0; margin: 10px 0 14px; }
+  ul li {
+    color: #bcc5d4;
+    font-weight: 300;
+    padding: 6px 22px 6px 0;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  ul li:last-child { border-bottom: none; }
+  ul li::before {
+    content: '←';
+    position: absolute; right: 0;
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+  strong { color: var(--text); font-weight: 600; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .highlight-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-right: 3px solid var(--accent);
+    border-left: none;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 0.9rem;
+    color: #bcc5d4;
+  }
+
+  .warning-box {
+    background: rgba(251,191,36,0.07);
+    border: 1px solid rgba(251,191,36,0.2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 0.9rem;
+    color: #fde68a;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    position: relative; z-index: 1;
+  }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="https://sifatul.com/unbroken/terms">Unbroken</a>
+    <div class="header-right">
+      <span class="doc-label">شروط الاستخدام</span>
+      <div class="lang-switcher">
+        <button class="lang-btn" onclick="toggleLang(event)">🌐 العربية ▾</button>
+        <div class="lang-menu" id="langMenu">
+          <a href="terms-en.html">🇺🇸 English</a>
+          <a href="terms-bn.html">🇧🇩 বাংলা</a>
+          <a href="terms-ar.html" class="active">🇸🇦 العربية</a>
+          <a href="terms-zh-tw.html">🇹🇼 繁體中文</a>
+          <a href="terms-zh-cn.html">🇨🇳 简体中文</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>شروط <span>الاستخدام</span></h1>
+    <div class="meta">
+      <span><strong>تاريخ السريان:</strong> ٥ يونيو ٢٠٢٦</span>
+      <span><strong>آخر تحديث:</strong> ٥ يونيو ٢٠٢٦</span>
+      <span><strong>التطبيق:</strong> Unbroken — تتبع العادات والسلاسل</span>
+    </div>
+  </div>
+
+  <div class="intro-box">
+    يرجى قراءة شروط الاستخدام هذه بعناية قبل تنزيل Unbroken أو استخدامه. من خلال الوصول إلى هذا التطبيق أو استخدامه، فإنك توافق على الالتزام بهذه الشروط. إذا كنت لا توافق، يرجى عدم استخدام التطبيق.
+  </div>
+
+  <section>
+    <h2><span class="num">٠١</span> قبول الشروط</h2>
+    <p>تُشكّل شروط الاستخدام هذه ("الشروط") اتفاقية ملزمة قانونياً بينك ("المستخدم") وبين مطوّر Unbroken ("نحن" أو "لنا") فيما يتعلق باستخدامك لتطبيق Unbroken المتاح على Apple App Store.</p>
+    <p>بتنزيل التطبيق أو تثبيته أو استخدامه، فإنك تؤكد أن عمرك لا يقل عن ١٣ عاماً وأنك قرأت هذه الشروط و<a href="privacy-ar.html">سياسة الخصوصية</a> ووافقت عليها.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">٠٢</span> وصف التطبيق</h2>
+    <p>Unbroken هو تطبيق شخصي لكسر العادات وتتبع السلاسل، مصمم لمساعدة المستخدمين على التخلص من العادات السيئة. يوفر التطبيق أدوات تشمل:</p>
+    <ul>
+      <li>مؤقت سلاسل مباشر وتتبع المعالم</li>
+      <li>إدارة عادات متعددة مع تصوير التقدم</li>
+      <li>حاسبة توفير المال مع دعم متعدد العملات</li>
+      <li>توجيهات تدريب العادات المدعومة بالذكاء الاصطناعي</li>
+      <li>تحليلات وعرض تقويمي وتقارير PDF سلوكية</li>
+      <li>بطاقات سلاسل قابلة للمشاركة وسمات قابلة للتخصيص</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">٠٣</span> ترخيص الاستخدام</h2>
+    <p>رهناً بامتثالك لهذه الشروط، نمنحك ترخيصاً محدوداً وغير حصري وغير قابل للتحويل وقابل للإلغاء لتنزيل التطبيق واستخدامه على جهاز Apple تملكه أو تتحكم فيه، لأغراضك الشخصية غير التجارية فحسب.</p>
+    <p>لا يجوز لك نسخ التطبيق أو تعديله أو إجراء هندسة عكسية له أو فك شفرته أو منح ترخيص فرعي لأي طرف ثالث.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">٠٤</span> إخلاء مسؤولية طبية وصحية مهمة</h2>
+    <div class="warning-box">
+      ⚠️ Unbroken هو أداة شخصية للتتبع والتحفيز. إنه <strong>ليس جهازاً طبياً أو علاجاً سريرياً أو خدمة علاجية مرخصة</strong> من أي نوع.
+    </div>
+    <p>لا يقدم التطبيق مشورة طبية أو تشخيصاً أو علاجاً. المحتوى الموجود في التطبيق — بما في ذلك ردود الذكاء الاصطناعي — مخصص للأغراض المعلوماتية والتحفيزية العامة فقط.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">٠٥</span> ميزة التدريب بالذكاء الاصطناعي</h2>
+    <p>تُنشئ ميزة التدريب على العادات بالذكاء الاصطناعي ردوداً باستخدام نموذج ذكاء اصطناعي. تُجمَّع هذه الردود تلقائياً من بيانات العادات المخزنة محلياً وتُقدَّم لأغراض تحفيزية فقط.</p>
+    <ul>
+      <li>لا تُشكّل ردود الذكاء الاصطناعي مشورة طبية متخصصة أو قواعد تتبع طبية سريرية.</li>
+      <li>يحصل المستخدمون المجانيون على ١٠ استخدامات للذكاء الاصطناعي؛ يحصل مستخدمو Premium على استخدام غير محدود.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">٠٦</span> المشتريات داخل التطبيق والاشتراكات</h2>
+    <p>يقدم Unbroken باقات Premium تُعالَج بأمان عبر StoreKit وبيئة Apple App Store. تتضمن مستويات الخدمة المتاحة:</p>
+    <ul>
+      <li><strong>Premium شهري:</strong> يُفوتر بـ ٣.٩٩ دولار/شهر مع نافذة تقييم مجانية لمدة ٣ أيام.</li>
+      <li><strong>Premium سنوي:</strong> يُفوتر بـ ٢٤.٩٩ دولار/سنة مع نافذة تقييم مجانية لمدة أسبوع.</li>
+      <li><strong>مستوى مدى الحياة:</strong> رسوم ثابتة واحدة بقيمة ٤٤.٩٩ دولار دون أي تجديد.</li>
+      <li>تُجدَّد الاشتراكات المتكررة تلقائياً ما لم يتم الإلغاء قبل ٢٤ ساعة على الأقل من انتهاء المدة.</li>
+    </ul>
+    <p>يرجى الرجوع إلى <a href="subscription-ar.html">صفحة معلومات الاشتراك</a> للتفاصيل الكاملة.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">٠٧</span> إخلاء مسؤولية الضمانات والمسؤوليات</h2>
+    <p>تعمل أصول التطبيق على أساس "كما هي" دون ضمانات أداء. لا نتحمل أي مسؤولية عن انخفاض الأداء أو أخطاء التتبع الناجمة عن مكونات النظام.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">٠٨</span> تواصل معنا</h2>
+    <p>للاستفسارات المتعلقة بهذه الشروط القانونية، يرجى التواصل مع الدعم عبر قناتنا المعتمدة:</p>
+    <div class="highlight-box">
+      <strong>دعم تطبيق Unbroken</strong><br>
+      البريد الإلكتروني: <a href="mailto:sifat.streaky@gmail.com">sifat.streaky@gmail.com</a><br>
+      نهدف إلى معالجة الاستفسارات خلال ٢–٣ أيام عمل.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© ٢٠٢٦ Unbroken. جميع الحقوق محفوظة.</p>
+  <p style="margin-top:8px;">
+    <a href="privacy-ar.html">سياسة الخصوصية</a> &nbsp;·&nbsp;
+    <a href="terms-ar.html">شروط الاستخدام</a> &nbsp;·&nbsp;
+    <a href="subscription-ar.html">معلومات الاشتراك</a>
+  </p>
+</footer>
+
+<script>
+function toggleLang(e) {
+  e.stopPropagation();
+  document.getElementById('langMenu').classList.toggle('open');
+}
+document.addEventListener('click', function() {
+  document.getElementById('langMenu').classList.remove('open');
+});
+</script>
+</body>
+</html>

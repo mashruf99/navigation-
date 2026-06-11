@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ব্যবহারের শর্তাবলী — Unbroken</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f12;
+    --surface: #13161b;
+    --border: #1e2229;
+    --accent: #60a5fa;
+    --accent-dim: rgba(96,165,250,0.10);
+    --text: #e8eaf0;
+    --muted: #7a8394;
+    --heading-font: 'Playfair Display', Georgia, serif;
+    --body-font: 'Hind Siliguri', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body-font);
+    font-size: 16px;
+    line-height: 1.85;
+    min-height: 100vh;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 500px;
+    background: radial-gradient(ellipse, rgba(96,165,250,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  header {
+    position: sticky; top: 0;
+    background: rgba(13,15,18,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 2rem;
+  }
+  .header-inner {
+    max-width: 780px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .logo {
+    font-family: var(--heading-font);
+    font-size: 1.25rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .doc-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    background: var(--accent-dim);
+    border: 1px solid rgba(96,165,250,0.2);
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  .lang-switcher { position: relative; }
+  .lang-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--body-font);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 100px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .lang-btn:hover { background: rgba(255,255,255,0.09); }
+  .lang-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: #1a1d24;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 6px;
+    min-width: 175px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    z-index: 200;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .lang-menu.open { display: flex; }
+  .lang-menu a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 0.84rem;
+    text-decoration: none;
+    transition: background 0.15s;
+    font-family: var(--body-font);
+  }
+  .lang-menu a:hover { background: rgba(255,255,255,0.07); text-decoration: none; }
+  .lang-menu a.active { color: var(--accent); font-weight: 500; }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 64px 2rem 96px;
+    position: relative; z-index: 1;
+  }
+
+  .hero {
+    margin-bottom: 56px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .meta {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    font-size: 0.83rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .meta strong { color: var(--text); font-weight: 500; }
+
+  .intro-box {
+    background: var(--accent-dim);
+    border: 1px solid rgba(96,165,250,0.2);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 48px;
+    font-size: 0.95rem;
+    color: #bfdbfe;
+    line-height: 1.8;
+  }
+
+  section { margin-bottom: 44px; }
+  h2 {
+    font-family: var(--body-font);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2 .num {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid rgba(96,165,250,0.2);
+    padding: 2px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  p { color: #bcc5d4; margin-bottom: 14px; font-weight: 300; }
+  p:last-child { margin-bottom: 0; }
+  ul { list-style: none; padding: 0; margin: 10px 0 14px; }
+  ul li {
+    color: #bcc5d4;
+    font-weight: 300;
+    padding: 6px 0 6px 22px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  ul li:last-child { border-bottom: none; }
+  ul li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+  strong { color: var(--text); font-weight: 500; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .highlight-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 0.9rem;
+    color: #bcc5d4;
+  }
+
+  .warning-box {
+    background: rgba(251,191,36,0.07);
+    border: 1px solid rgba(251,191,36,0.2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 0.9rem;
+    color: #fde68a;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    position: relative; z-index: 1;
+  }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="https://sifatul.com/unbroken/terms">Unbroken</a>
+    <div class="header-right">
+      <span class="doc-label">ব্যবহারের শর্তাবলী</span>
+      <div class="lang-switcher">
+        <button class="lang-btn" onclick="toggleLang(event)">🌐 বাংলা ▾</button>
+        <div class="lang-menu" id="langMenu">
+          <a href="terms-en.html">🇺🇸 English</a>
+          <a href="terms-bn.html" class="active">🇧🇩 বাংলা</a>
+          <a href="terms-ar.html">🇸🇦 العربية</a>
+          <a href="terms-zh-tw.html">🇹🇼 繁體中文</a>
+          <a href="terms-zh-cn.html">🇨🇳 简体中文</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>ব্যবহারের <span>শর্তাবলী</span></h1>
+    <div class="meta">
+      <span><strong>কার্যকর তারিখ:</strong> ৫ জুন, ২০২৬</span>
+      <span><strong>সর্বশেষ আপডেট:</strong> ৫ জুন, ২০২৬</span>
+      <span><strong>অ্যাপ:</strong> Unbroken — অভ্যাস ও স্ট্রিক ট্র্যাকার</span>
+    </div>
+  </div>
+
+  <div class="intro-box">
+    Unbroken ডাউনলোড বা ব্যবহার করার আগে এই ব্যবহারের শর্তাবলী মনোযোগ দিয়ে পড়ুন। এই অ্যাপ্লিকেশন অ্যাক্সেস বা ব্যবহার করার মাধ্যমে আপনি এই শর্তাবলীতে আবদ্ধ হতে সম্মত হচ্ছেন। আপনি যদি সম্মত না হন, অনুগ্রহ করে অ্যাপটি ব্যবহার করবেন না।
+  </div>
+
+  <section>
+    <h2><span class="num">০১</span> শর্তাবলীর গ্রহণযোগ্যতা</h2>
+    <p>এই ব্যবহারের শর্তাবলী ("শর্তাবলী") আপনার ("ব্যবহারকারী") এবং Unbroken-এর ডেভেলপারের ("আমরা," "আমাদের") মধ্যে Apple App Store-এ পাওয়া Unbroken মোবাইল অ্যাপ্লিকেশন ("অ্যাপ") ব্যবহার সংক্রান্ত একটি আইনগতভাবে বাধ্যতামূলক চুক্তি গঠন করে।</p>
+    <p>অ্যাপটি ডাউনলোড, ইনস্টল বা ব্যবহার করার মাধ্যমে আপনি নিশ্চিত করছেন যে আপনার বয়স কমপক্ষে ১৩ বছর এবং আপনি এই শর্তাবলী এবং আমাদের <a href="privacy-bn.html">গোপনীয়তা নীতি</a> পড়েছেন, বুঝেছেন এবং মেনে চলতে সম্মত।</p>
+  </section>
+
+  <section>
+    <h2><span class="num">০২</span> অ্যাপের বিবরণ</h2>
+    <p>Unbroken একটি ব্যক্তিগত অভ্যাস-ভাঙা ও স্ট্রিক-ট্র্যাকিং অ্যাপ্লিকেশন যা ব্যবহারকারীদের খারাপ অভ্যাস ত্যাগ করতে সাহায্য করার জন্য ডিজাইন করা হয়েছে। অ্যাপটি নিম্নলিখিত সরঞ্জামগুলি প্রদান করে:</p>
+    <ul>
+      <li>লাইভ স্ট্রিক টাইমার এবং মাইলস্টোন ট্র্যাকিং</li>
+      <li>প্রগতি ভিজ্যুয়ালাইজেশন সহ একাধিক অভ্যাস ব্যবস্থাপনা</li>
+      <li>মাল্টি-কারেন্সি সাপোর্ট সহ অর্থ সঞ্চয় ক্যালকুলেটর</li>
+      <li>AI-চালিত অভ্যাস কোচিং প্রম্পট</li>
+      <li>অ্যানালিটিক্স, ক্যালেন্ডার ভিউ, এবং PDF আচরণমূলক রিপোর্ট</li>
+      <li>শেয়ারযোগ্য স্ট্রিক কার্ড এবং কাস্টমাইজযোগ্য থিম</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">০৩</span> ব্যবহারের লাইসেন্স</h2>
+    <p>এই শর্তাবলীর সাথে আপনার সম্মতির বিষয়ে, আমরা আপনাকে আপনার নিজস্ব বা নিয়ন্ত্রিত Apple ডিভাইসে শুধুমাত্র আপনার ব্যক্তিগত, অ-বাণিজ্যিক উদ্দেশ্যে অ্যাপটি ডাউনলোড ও ব্যবহার করার একটি সীমিত, অ-একচেটিয়া, অ-হস্তান্তরযোগ্য, প্রত্যাহারযোগ্য লাইসেন্স প্রদান করি।</p>
+    <p>আপনি অ্যাপের লেআউট কাঠামো কোনো তৃতীয় পক্ষের কাছে কপি, পরিবর্তন, রিভার্স ইঞ্জিনিয়ার, ডিকম্পাইল বা সাবলাইসেন্স করতে পারবেন না।</p>
+  </section>
+
+  <section>
+    <h2><span class="num">০৪</span> গুরুত্বপূর্ণ স্বাস্থ্য ও চিকিৎসা দাবিত্যাগ</h2>
+    <div class="warning-box">
+      ⚠️ Unbroken একটি ব্যক্তিগত ট্র্যাকিং ও অনুপ্রেরণামূলক সরঞ্জাম। এটি কোনো ধরনের <strong>চিকিৎসা ডিভাইস, ক্লিনিক্যাল চিকিৎসা, বা লাইসেন্সপ্রাপ্ত থেরাপিউটিক পরিষেবা নয়।</strong>
+    </div>
+    <p>অ্যাপটি চিকিৎসা পরামর্শ, নির্ণয় বা চিকিৎসা প্রদান করে না। অ্যাপের মধ্যে কন্টেন্ট — AI কোচিং প্রতিক্রিয়া সহ — শুধুমাত্র সাধারণ তথ্যমূলক ও অনুপ্রেরণামূলক উদ্দেশ্যে।</p>
+  </section>
+
+  <section>
+    <h2><span class="num">০৫</span> AI কোচিং ফিচার</h2>
+    <p>AI অভ্যাস কোচিং ফিচার একটি কৃত্রিম বুদ্ধিমত্তা মডেল ব্যবহার করে প্রতিক্রিয়া তৈরি করে। এই প্রতিক্রিয়াগুলি আপনার স্থানীয়ভাবে সংরক্ষিত অভ্যাস ডেটা থেকে স্বয়ংক্রিয়ভাবে একত্রিত এবং শুধুমাত্র অনুপ্রেরণামূলক উদ্দেশ্যে প্রদান করা হয়।</p>
+    <ul>
+      <li>AI প্রতিক্রিয়াগুলি পেশাদার চিকিৎসা পরামর্শ বা যাচাইকৃত ক্লিনিশিয়ান ট্র্যাকিং নিয়ম গঠন করে না।</li>
+      <li>বিনামূল্যে ব্যবহারকারীরা ১০টি AI কনফিগারেশনে অ্যাক্সেস পায়; প্রিমিয়াম ব্যবহারকারীরা সম্পূর্ণ সীমাহীন ব্যবহার আনলক করে।</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">০৬</span> ইন-অ্যাপ ক্রয় ও সাবস্ক্রিপশন</h2>
+    <p>Unbroken StoreKit এবং Apple App Store পরিবেশের মাধ্যমে নিরাপদে প্রক্রিয়া করা প্রিমিয়াম পরিষেবা অফার করে। উপলব্ধ পরিষেবা স্তর:</p>
+    <ul>
+      <li><strong>প্রিমিয়াম মাসিক:</strong> $৩.৯৯/মাসে বিল করা হয়, ৩-দিনের বিনামূল্যে ট্রায়াল সহ।</li>
+      <li><strong>প্রিমিয়াম বার্ষিক:</strong> $২৪.৯৯/বছরে বিল করা হয়, ১-সপ্তাহের বিনামূল্যে ট্রায়াল সহ।</li>
+      <li><strong>লাইফটাইম টিয়ার:</strong> কোনো নবায়ন ছাড়াই $৪৪.৯৯ একক চার্জ।</li>
+      <li>পুনরাবৃত্তি সাবস্ক্রিপশনগুলি সক্রিয় মেয়াদ শেষ হওয়ার কমপক্ষে ২৪ ঘন্টা আগে আপনার App Store সেটিংসে বাতিল না করলে স্বয়ংক্রিয়ভাবে নবায়ন হয়।</li>
+    </ul>
+    <p>বিস্তারিত বিলিং তথ্যের জন্য আমাদের <a href="subscription-bn.html">সাবস্ক্রিপশন তথ্য পৃষ্ঠা</a> দেখুন।</p>
+  </section>
+
+  <section>
+    <h2><span class="num">০৭</span> ওয়ারেন্টি ও দায় অস্বীকৃতি</h2>
+    <p>অ্যাপ্লিকেশনের সম্পদগুলি কোনো কভারেজ গ্যারান্টি ছাড়াই "যেমন আছে" ভিত্তিতে পরিচালিত হয়। ডাউনস্ট্রিম সিস্টেম উপাদানগুলির কারণে পারফরম্যান্স হ্রাস বা ট্র্যাকিং ত্রুটির জন্য আমরা কোনো দায় বহন করি না।</p>
+  </section>
+
+  <section>
+    <h2><span class="num">০৮</span> যোগাযোগ করুন</h2>
+    <p>এই আইনী শর্তাবলী সংক্রান্ত প্রশ্নের জন্য, আমাদের যাচাইকৃত চ্যানেলে সাপোর্টকে জানান:</p>
+    <div class="highlight-box">
+      <strong>Unbroken অ্যাপ সাপোর্ট</strong><br>
+      ইমেইল: <a href="mailto:sifat.streaky@gmail.com">sifat.streaky@gmail.com</a><br>
+      আমরা ২–৩ কার্যদিবসের মধ্যে প্রশ্নগুলি সমাধান করতে লক্ষ্য করি।
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© ২০২৬ Unbroken. সর্বস্বত্ব সংরক্ষিত।</p>
+  <p style="margin-top:8px;">
+    <a href="privacy-bn.html">গোপনীয়তা নীতি</a> &nbsp;·&nbsp;
+    <a href="terms-bn.html">ব্যবহারের শর্তাবলী</a> &nbsp;·&nbsp;
+    <a href="subscription-bn.html">সাবস্ক্রিপশন তথ্য</a>
+  </p>
+</footer>
+
+<script>
+function toggleLang(e) {
+  e.stopPropagation();
+  document.getElementById('langMenu').classList.toggle('open');
+}
+document.addEventListener('click', function() {
+  document.getElementById('langMenu').classList.remove('open');
+});
+</script>
+</body>
+</html>
